@@ -1,0 +1,125 @@
+/* Persona Folders - matches ST dark-theme conventions via CSS variables */
+
+#user_avatar_block .pf-folder-header {
+    /* The block is display:flex flex-wrap:wrap, so we need flex-basis:100% to
+       force each folder header onto its own row, both in list and grid view. */
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    margin: 4px 0 2px 0;
+    border-radius: 6px;
+    background-color: var(--SmartThemeBlurTintColor);
+    border: 1px solid var(--SmartThemeBorderColor);
+    color: var(--SmartThemeBodyColor);
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+    font-size: calc(var(--mainFontSize) * 0.95);
+}
+
+#user_avatar_block .pf-folder-header:hover {
+    background-color: var(--white30a);
+}
+
+#user_avatar_block .pf-folder-header .pf-caret {
+    width: 1em;
+    text-align: center;
+    transition: transform 120ms ease;
+}
+
+#user_avatar_block .pf-folder-header.pf-collapsed .pf-caret {
+    transform: rotate(-90deg);
+}
+
+#user_avatar_block .pf-folder-header .pf-folder-name {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#user_avatar_block .pf-folder-header .pf-folder-count {
+    opacity: 0.6;
+    font-weight: normal;
+    font-size: calc(var(--mainFontSize) * 0.85);
+}
+
+#user_avatar_block .avatar-container[data-pf-hidden="1"] {
+    display: none !important;
+}
+
+/* Folder-assign button injected into each persona row */
+.avatar-container .pf-assign-btn {
+    cursor: pointer;
+}
+
+.avatar-container .pf-assign-btn.pf-assigned {
+    color: var(--SmartThemeQuoteColor);
+}
+
+/* Settings drawer */
+#pf_settings_list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+#pf_settings_list .pf-folder-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background-color: var(--black30a);
+}
+
+#pf_settings_list .pf-folder-row input.pf-folder-name-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#pf_settings_list .pf-folder-row .pf-row-buttons {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+#pf_new_folder_row {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+#pf_new_folder_row #pf_new_folder_name {
+    flex: 1 1 auto;
+}
+
+/* Folder-pick popup used for per-persona assignment */
+.pf-pick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.pf-pick-list .pf-pick-item {
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: var(--SmartThemeBodyColor);
+}
+
+.pf-pick-list .pf-pick-item:hover {
+    background-color: var(--white30a);
+}
+
+.pf-pick-list .pf-pick-item.pf-pick-selected {
+    border-color: var(--SmartThemeQuoteColor);
+    background-color: var(--black30a);
+}
